@@ -1,0 +1,101 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include <limits>
+
+using namespace std;
+
+struct Employee {
+    int id;
+    string name;
+    float salary;
+};
+
+int main() {
+    const int SIZE = 10;
+    Employee employees[SIZE];
+
+    cout << "--- Enter details for " << SIZE << " employees ---" << endl;
+
+    for (int i = 0; i < SIZE; ++i) {
+        cout << "\nEmployee " << (i + 1) << ":" << endl;
+        
+        cout << "  Enter ID: ";
+        cin >> employees[i].id;
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cout << "  Enter Name: ";
+        getline(cin, employees[i].name);
+
+        cout << "  Enter Salary: ";
+        cin >> employees[i].salary;
+    }
+
+    int choice;
+
+    do {
+        cout << "\n--- Employee Management Menu ---" << endl;
+        cout << "1. Display All Employees" << endl;
+        cout << "2. Search for an Employee by ID" << endl;
+        cout << "3. Give 10% Raise to Employees (Salary < 30000)" << endl;
+        cout << "4. Exit" << endl;
+        cout << "----------------------------------" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                cout << "\n--- All Employee Details ---" << endl;
+                cout << fixed << setprecision(2);
+                for (int i = 0; i < SIZE; ++i) {
+                    cout << "ID: " << employees[i].id
+                         << "\t | Name: " << employees[i].name
+                         << "\t | Salary: Rs." << employees[i].salary << endl;
+                }
+                break;
+            }
+            case 2: {
+                int searchId;
+                bool found = false;
+                cout << "\nEnter Employee ID to search for: ";
+                cin >> searchId;
+
+                cout << fixed << setprecision(2);
+                for (int i = 0; i < SIZE; ++i) {
+                    if (employees[i].id == searchId) {
+                        cout << "Employee Found!" << endl;
+                        cout << "ID: " << employees[i].id << endl;
+                        cout << "Name: " << employees[i].name << endl;
+                        cout << "Salary: Rs." << employees[i].salary << endl;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    cout << "Employee with ID " << searchId << " not found." << endl;
+                }
+                break;
+            }
+            case 3: {
+                cout << "\nApplying 10% raise to all employees earning less than 30,000..." << endl;
+                for (int i = 0; i < SIZE; ++i) {
+                    if (employees[i].salary < 30000.0f) {
+                        employees[i].salary = employees[i].salary * 1.10f;
+                    }
+                }
+                cout << "Salaries updated successfully!" << endl;
+                break;
+            }
+            case 4:
+                cout << "Exiting program. Goodbye!" << endl;
+                break;
+            default:
+                cout << "Invalid choice. Please enter a number between 1 and 4." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
